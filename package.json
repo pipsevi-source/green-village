@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","pg":"^8.12.0"},"description":"GREEN VILLAGE — 3D village management game for a YouTube audience","engines":{"node":">=20"},"main":"server.js","name":"green-village","scripts":{"start":"node server.js"},"version":"1.0.0"}
