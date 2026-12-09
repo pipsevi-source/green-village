@@ -1,0 +1,66 @@
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#87ceeb}
+#scene{position:fixed;inset:0}
+#scene canvas{display:block;touch-action:none}
+#topbar{position:fixed;top:0;right:0;left:0;display:flex;align-items:center;gap:14px;
+  padding:10px 14px;background:linear-gradient(180deg,rgba(20,60,30,.82),rgba(20,60,30,0));
+  color:#fff;z-index:10;flex-wrap:wrap}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.brand span{font-size:14px;font-weight:600;opacity:.9}
+.stats{display:flex;gap:10px;margin-inline-start:auto}
+.stat{background:rgba(255,255,255,.92);color:#14532d;border-radius:12px;padding:4px 14px;text-align:center;min-width:74px}
+.stat b{display:block;font-size:18px;line-height:1.1}
+.stat small{font-size:11px;opacity:.75}
+nav{display:flex;gap:8px}
+button{cursor:pointer;border:none;border-radius:12px;padding:9px 16px;font-size:15px;font-weight:700;
+  background:#22c55e;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.25);transition:transform .1s,background .15s}
+button:hover{background:#16a34a}
+button:active{transform:scale(.97)}
+button.ghost{background:rgba(255,255,255,.92);color:#14532d}
+button.danger{background:#dc2626}
+button.small{padding:5px 10px;font-size:13px;border-radius:9px}
+#hint{position:fixed;bottom:12px;right:50%;transform:translateX(50%);background:rgba(0,0,0,.45);
+  color:#fff;padding:6px 16px;border-radius:99px;font-size:13px;z-index:9;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis}
+#btnResetCam{position:fixed;bottom:52px;left:14px;z-index:9;width:44px;height:44px;border-radius:50%;font-size:20px;padding:0}
+.sheet{position:fixed;top:76px;right:14px;width:min(360px,calc(100vw - 28px));max-height:calc(100vh - 150px);
+  overflow:auto;background:rgba(255,255,255,.97);border-radius:18px;padding:18px;z-index:20;
+  box-shadow:0 18px 50px rgba(0,0,0,.35);color:#1a2e1d}
+.sheet.wide{width:min(560px,calc(100vw - 28px))}
+.sheet.hidden,#toast.hidden{display:none}
+.sheet h2{margin:0 0 8px;font-size:21px;color:#14532d}
+.sheet h3{margin:16px 0 8px;font-size:16px;color:#14532d}
+.close{position:absolute;top:10px;left:10px;background:#e5e7eb;color:#374151;width:32px;height:32px;
+  border-radius:50%;padding:0;box-shadow:none}
+.meta{font-size:14px;color:#4b5563;margin:4px 0}
+.progressWrap{height:14px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+#rsProgress{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#84cc16);border-radius:99px;transition:width .5s}
+input,select{width:100%;padding:10px 12px;border:2px solid #d1d5db;border-radius:11px;font-size:15px;margin:5px 0;background:#fff}
+input:focus{outline:none;border-color:#22c55e}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.row .shrink{flex:0 0 auto}
+.residentRow{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #e5e7eb;
+  border-radius:13px;margin:7px 0;background:#f9fafb;flex-wrap:wrap}
+.residentRow .info{flex:1;min-width:130px}
+.residentRow .info b{font-size:16px}
+.residentRow .info small{display:block;color:#6b7280}
+#leaderList{margin:0;padding-inline-start:22px}
+#leaderList li{padding:8px 4px;border-bottom:1px solid #f0f0f0;font-size:16px}
+#leaderList .pts{float:left;font-weight:800;color:#16a34a}
+.codeBox{background:#14532d;color:#fff;border-radius:13px;padding:12px;text-align:center;margin:10px 0}
+.codeBox b{font-size:26px;letter-spacing:3px;direction:ltr;display:block}
+.thresholdGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.thresholdGrid label{font-size:12px;color:#4b5563}
+.thresholdGrid input{padding:7px;font-size:14px}
+.colorRow{display:flex;gap:10px;align-items:center;margin:8px 0}
+.colorRow input[type=color]{width:56px;height:40px;padding:2px;flex:0 0 auto}
+#toast{position:fixed;bottom:64px;right:50%;transform:translateX(50%);background:#14532d;color:#fff;
+  padding:11px 22px;border-radius:13px;z-index:50;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+.eventRow{font-size:13px;color:#4b5563;padding:5px 2px;border-bottom:1px solid #f3f4f6}
+@media(max-width:640px){
+  .brand{font-size:16px}.brand span{display:none}
+  .stat{min-width:60px;padding:3px 10px}.stat b{font-size:15px}
+  nav button{padding:8px 11px;font-size:13px}
+  .sheet{top:auto;bottom:56px;right:10px;left:10px;width:auto;max-height:62vh}
+  #hint{font-size:11px;bottom:8px}
+}
